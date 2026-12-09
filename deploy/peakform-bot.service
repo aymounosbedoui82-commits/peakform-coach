@@ -1,0 +1,15 @@
+[Unit]
+Description=PeakForm Coach - Telegram bot
+After=network-online.target
+
+[Service]
+Type=simple
+User=peakform
+WorkingDirectory=/opt/peakform-coach
+ExecStart=/opt/peakform-coach/venv/bin/python main.py
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
